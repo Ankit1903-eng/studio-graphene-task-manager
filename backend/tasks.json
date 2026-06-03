@@ -1,0 +1,122 @@
+[
+  {
+    "id": "f8d83935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Build Dashboard Layout",
+    "description": "Frontend: Design the responsive two-column CSS grid, sticky sidebar, and premium card layouts.",
+    "completed": true,
+    "dueDate": "2026-06-01",
+    "priority": "High",
+    "createdAt": "2026-05-31T15:12:41.000Z",
+    "updatedAt": "2026-06-01T15:12:41.000Z"
+  },
+  {
+    "id": "e98a5f34-8bed-43af-ad5b-b9d5f089d4ab",
+    "title": "Implement Authentication UI",
+    "description": "Frontend: Create beautiful login/signup forms, inputs with focus effects, and JWT storage helper.",
+    "completed": false,
+    "dueDate": "2026-06-07",
+    "priority": "Medium",
+    "createdAt": "2026-06-01T15:12:41.000Z",
+    "updatedAt": "2026-06-01T15:12:41.000Z"
+  },
+  {
+    "id": "a2fd9a30-9eac-493d-83be-cd2b7b0bd298",
+    "title": "Create REST API Endpoints",
+    "description": "Backend: Build clean Express route controllers for tasks CRUD operations and patches.",
+    "completed": true,
+    "dueDate": "2026-06-01",
+    "priority": "High",
+    "createdAt": "2026-05-31T15:12:41.000Z",
+    "updatedAt": "2026-06-01T15:12:41.000Z"
+  },
+  {
+    "id": "c3e4b935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Integrate JWT Authentication",
+    "description": "Backend: Add jsonwebtoken package, auth middleware handler, and refresh tokens system.",
+    "completed": false,
+    "dueDate": "2026-06-07",
+    "priority": "High",
+    "createdAt": "2026-06-02T03:12:41.000Z",
+    "updatedAt": "2026-06-02T03:12:41.000Z"
+  },
+  {
+    "id": "b4c2d930-9eac-493d-83be-cd2b7b0bd298",
+    "title": "Configure SQLite Database",
+    "description": "Database: Initialize SQLite database instance and configure connection pool helper.",
+    "completed": true,
+    "dueDate": "2026-06-01",
+    "priority": "Medium",
+    "createdAt": "2026-05-30T15:12:41.000Z",
+    "updatedAt": "2026-05-31T15:12:41.000Z"
+  },
+  {
+    "id": "e5f6a935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Create Task Schema",
+    "description": "Database: Write database migration scripts and set up model schemas with fields validations.",
+    "completed": false,
+    "dueDate": null,
+    "priority": "Low",
+    "createdAt": "2026-06-02T07:12:41.000Z",
+    "updatedAt": "2026-06-02T07:12:41.000Z"
+  },
+  {
+    "id": "f6g7h935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "API Testing",
+    "description": "Testing: Write Jest tests for GET/POST/PUT endpoints and check validation responses.",
+    "completed": false,
+    "dueDate": "2026-05-30",
+    "priority": "High",
+    "createdAt": "2026-05-29T15:12:41.000Z",
+    "updatedAt": "2026-05-29T15:12:41.000Z"
+  },
+  {
+    "id": "g7h8i935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "UI Bug Fixes",
+    "description": "Testing: Resolve filter highlights alignment on tablet views and button animations glitches.",
+    "completed": false,
+    "dueDate": "2026-05-31",
+    "priority": "Medium",
+    "createdAt": "2026-05-30T15:12:41.000Z",
+    "updatedAt": "2026-05-30T15:12:41.000Z"
+  },
+  {
+    "id": "h8i9j935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Deploy Application",
+    "description": "DevOps: Setup Docker configuration and check build layers optimizations.",
+    "completed": false,
+    "dueDate": null,
+    "priority": "High",
+    "createdAt": "2026-06-02T11:12:41.000Z",
+    "updatedAt": "2026-06-02T11:12:41.000Z"
+  },
+  {
+    "id": "i9j0k935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Configure Environment Variables",
+    "description": "DevOps: Set up production env template and store application credentials safely.",
+    "completed": false,
+    "dueDate": null,
+    "priority": "Medium",
+    "createdAt": "2026-06-02T11:12:41.000Z",
+    "updatedAt": "2026-06-02T11:12:41.000Z"
+  },
+  {
+    "id": "j0k1l935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Write Project Documentation",
+    "description": "Documentation: Compile architectural details overview and API specifications.",
+    "completed": false,
+    "dueDate": "2026-06-03",
+    "priority": "Low",
+    "createdAt": "2026-06-02T13:12:41.000Z",
+    "updatedAt": "2026-06-02T13:12:41.000Z"
+  },
+  {
+    "id": "k1l2m935-7b3a-4df2-ac62-3e13d1ac9e6d",
+    "title": "Prepare README",
+    "description": "Documentation: Write installation setups guidance and local development templates details.",
+    "completed": false,
+    "dueDate": "2026-06-03",
+    "priority": "Low",
+    "createdAt": "2026-06-02T14:12:41.000Z",
+    "updatedAt": "2026-06-02T14:12:41.000Z"
+  }
+]
