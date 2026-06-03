@@ -1,3 +1,4 @@
+const API_URL = "https://studio-graphene-task-manager.onrender.com";
 import React, { useState, useEffect, useRef } from 'react';
 import Header from './components/Header.jsx';
 import SearchBar from './components/SearchBar.jsx';
@@ -20,12 +21,12 @@ import Achievements from './components/Achievements.jsx';
 import { AlertCircle } from 'lucide-react';
 
 const TaskSkeleton = () => (
-  <div 
-    className="task-card" 
-    style={{ 
-      minHeight: '140px', 
-      background: 'linear-gradient(90deg, #f8f9fa 25%, #eef2f5 50%, #f8f9fa 75%)', 
-      backgroundSize: '200% 100%', 
+  <div
+    className="task-card"
+    style={{
+      minHeight: '140px',
+      background: 'linear-gradient(90deg, #f8f9fa 25%, #eef2f5 50%, #f8f9fa 75%)',
+      backgroundSize: '200% 100%',
       animation: 'shimmer 1.5s infinite linear',
       border: '1px solid var(--border)',
       borderRadius: 'var(--radius-lg)',
@@ -52,7 +53,7 @@ export default function App() {
   const [editingTask, setEditingTask] = useState(null);
   const [deletingTaskId, setDeletingTaskId] = useState(null);
   const [toasts, setToasts] = useState([]);
-  
+
   // Loading and error states for API requests
   const [isLoading, setIsLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
@@ -132,7 +133,7 @@ export default function App() {
   useEffect(() => {
     if (tasks.length > 0 && !hasCheckedDeadlines.current) {
       hasCheckedDeadlines.current = true;
-      
+
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const todayStr = today.toISOString().split('T')[0];
@@ -188,7 +189,7 @@ export default function App() {
     setIsLoading(true);
     setApiError(null);
     try {
-      const res = await fetch('/api/tasks');
+      const res = await fetch(`${API_URL}/api/tasks`);
       if (!res.ok) throw new Error('Failed to fetch tasks from server');
       const data = await res.json();
       setTasks(data);
@@ -250,7 +251,7 @@ export default function App() {
       if (!res.ok) throw new Error('Failed to toggle task completion');
       const updated = await res.json();
       setTasks(prev => prev.map(t => t.id === id ? updated : t));
-      
+
       const statusMsg = updated.completed ? '🎉 Great Job! Task completed successfully.' : 'Task Restored';
       addToast(statusMsg, updated.completed ? 'completed' : 'restored');
       logActivity(`Task ${updated.completed ? 'completed' : 'reopened'}: "${updated.title}"`, updated.completed ? 'completed' : 'updated');
@@ -328,9 +329,9 @@ export default function App() {
   // 24–48 Hours urgent alert calculations
   const getNearestUpcomingTask = () => {
     const today = new Date();
-    today.setHours(0,0,0,0);
+    today.setHours(0, 0, 0, 0);
     const todayStr = today.toISOString().split('T')[0];
-    
+
     const tomorrow = new Date(today);
     tomorrow.setDate(today.getDate() + 1);
     const tomorrowStr = tomorrow.toISOString().split('T')[0];
@@ -338,39 +339,39 @@ export default function App() {
     const urgentTasks = tasks.filter(t => !t.completed && (t.dueDate === todayStr || t.dueDate === tomorrowStr));
     if (urgentTasks.length === 0) return null;
 
-    return urgentTasks.sort((a,b) => a.dueDate.localeCompare(b.dueDate))[0];
+    return urgentTasks.sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
   };
 
   const nearestUpcomingTask = getNearestUpcomingTask();
 
   return (
     <div className="app-container">
-      <Header 
-        onAddTaskClick={openCreateForm} 
+      <Header
+        onAddTaskClick={openCreateForm}
         activeCount={activeCount}
         overdueCount={overdueCount}
         completionRate={completionRate}
       />
-      
+
       {/* Dynamic Alerts Banner Group */}
       {((nearestUpcomingTask && !isDeadlineBannerDismissed) || overdueCount > 0) && (
         <div className="banners-container" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           {nearestUpcomingTask && !isDeadlineBannerDismissed && (
-            <div 
-              className="upcoming-banner animate-fade-in-down" 
-              style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'space-between', 
-                padding: '0.875rem 1.25rem', 
-                backgroundColor: 'var(--warning-subtle)', 
-                border: '1px solid hsla(38, 92%, 48%, 0.15)', 
-                borderLeft: '4px solid var(--warning)', 
-                borderRadius: 'var(--radius-lg)', 
-                color: 'var(--warning)', 
-                fontSize: '0.875rem', 
-                fontWeight: 650, 
-                position: 'relative' 
+            <div
+              className="upcoming-banner animate-fade-in-down"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0.875rem 1.25rem',
+                backgroundColor: 'var(--warning-subtle)',
+                border: '1px solid hsla(38, 92%, 48%, 0.15)',
+                borderLeft: '4px solid var(--warning)',
+                borderRadius: 'var(--radius-lg)',
+                color: 'var(--warning)',
+                fontSize: '0.875rem',
+                fontWeight: 650,
+                position: 'relative'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -379,16 +380,16 @@ export default function App() {
                   Upcoming Deadline: Task <strong>"{nearestUpcomingTask.title}"</strong> is due {nearestUpcomingTask.dueDate === todayStr ? 'Today' : 'Tomorrow'}!
                 </span>
               </div>
-              <button 
-                style={{ 
-                  background: 'none', 
-                  border: 'none', 
-                  color: 'var(--warning)', 
-                  cursor: 'pointer', 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  fontWeight: 700 
-                }} 
+              <button
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--warning)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  fontWeight: 700
+                }}
                 onClick={() => setIsDeadlineBannerDismissed(true)}
                 aria-label="Dismiss banner"
               >
@@ -403,12 +404,12 @@ export default function App() {
 
       <Stats tasks={tasks} activeFilter={filter} onFilterChange={setFilter} />
 
-      <QuickActions 
-        activeFilter={filter} 
-        onFilterChange={setFilter} 
-        onAddTaskClick={openCreateForm} 
+      <QuickActions
+        activeFilter={filter}
+        onFilterChange={setFilter}
+        onAddTaskClick={openCreateForm}
       />
-      
+
       <div className="animate-fade-in-up delay-100">
         <ProgressTracker tasks={tasks} />
       </div>
