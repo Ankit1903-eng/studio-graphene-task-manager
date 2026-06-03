@@ -206,7 +206,7 @@ export default function App() {
     try {
       if (editingTask) {
         // Edit mode (PUT)
-        const res = await fetch(`/api/tasks/${editingTask.id}`, {
+        const res = await fetch(`${API_URL}/api/tasks/${editingTask.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
@@ -221,7 +221,7 @@ export default function App() {
         logActivity(`Task updated: "${updated.title}"`, 'updated');
       } else {
         // Create mode (POST)
-        const res = await fetch('/api/tasks', {
+        const res = await fetch(`${API_URL}/api/tasks`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
@@ -245,7 +245,7 @@ export default function App() {
 
   const handleToggleCompleted = async (id) => {
     try {
-      const res = await fetch(`/api/tasks/${id}/toggle`, {
+      const res = await fetch(`${API_URL}/api/tasks/${id}/toggle`, {
         method: 'PATCH'
       });
       if (!res.ok) throw new Error('Failed to toggle task completion');
@@ -267,7 +267,7 @@ export default function App() {
       const taskToDelete = tasks.find(t => t.id === deletingTaskId);
       const titleToDelete = taskToDelete ? taskToDelete.title : 'Task';
 
-      const res = await fetch(`/api/tasks/${deletingTaskId}`, {
+      const res = await fetch(`${API_URL}/api/tasks/${deletingTaskId}`, {
         method: 'DELETE'
       });
       if (!res.ok) throw new Error('Failed to delete task');
