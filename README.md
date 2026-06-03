@@ -1,140 +1,333 @@
-# TaskFlow - Personal Task Manager Dashboard
+# 🚀 TaskFlow - Personal Task Manager Dashboard
 
-TaskFlow is a premium, recruiter-grade personal task manager dashboard designed to manage daily operations, track accomplishments, and analyze workflow performance. Built as a full-stack JavaScript application, TaskFlow replicates the visual polish and user experience of leading SaaS products like Linear, Notion, and Asana.
+TaskFlow is a premium, recruiter-grade personal task management dashboard designed to streamline daily workflows, monitor productivity, and visualize task performance through interactive analytics.
 
----
-
-## 🚀 Key Features
-
-### 1. Unified Tasks Dashboard
-- **Interactive KPI Stats:** Count-up animations with custom background gradients (Total, Active, Completed, Overdue). Click stats to instantly filter the task list.
-- **Segmented Control Filter Tabs:** Intuitive tabs to isolate "All", "Active", and "Completed" tasks.
-- **Quick Action capsule buttons:** Floating badges for quick-filtering tasks by High Priority, Due Today, and Completed.
-- **Task Health Indicator Dot:** Visual color pulse indicating task health (Green: Healthy, Yellow: Approaching Deadline, Red: Overdue).
-- **Responsive Layout:** Exquisite presentation on 1440px desktop, 1024px laptop, 768px tablet, and 480px mobile screens.
-
-### 2. Task Management (CRUD)
-- Create new tasks with title, description, priority (High, Medium, Low), and due date.
-- Update task details through pre-populated edit forms.
-- Toggle task completed status.
-- Delete tasks via confirmation modals.
-
-### 3. Analytics Sidebar Widgets
-- **Achievements Badge system:** Unlocks milestones based on completed counts, consecutive streaks, and deadline-slaying performance.
-- **Top Performer Profile:** Dynamic user ranking tier (Elite, Pro, Rookie, Novice) and productivity score calculated from task completion ratios and overdue penalties.
-- **Productivity Streak Tracker:** Real-time consecutive daily tracking of completed tasks with custom motivational messages.
-- **Task Allocation Segmented Doughnut:** Visual representation of task distribution (Active vs. Completed vs. Overdue) using custom SVG rendering.
-- **Overall Progress Tracker:** Compact progress bar aligned side-by-side with dynamic percentage completion rates.
-- **Upcoming Deadlines List:** Closest deadlines sorted dynamically by nearest due date with relative timing alerts.
-- **Recent Activity Feed:** Relative timestamp logs tracking task actions (created, updated, completed, deleted).
+Built as a full-stack JavaScript application, TaskFlow combines a modern SaaS-inspired UI with complete task management functionality, making it suitable for individuals, students, and professionals.
 
 ---
 
-## 💻 Tech Stack
+## 🌐 Live Demo
 
-- **Frontend:** React (JS/JSX), Vite, Lucide React (Icons), Vanilla CSS (Flexbox & Grid).
-- **Backend:** Node.js, Express.
-- **Database/Persistence:** JSON-file database storage (`tasks.json`) for local records persistence.
-- **Dev Servers:** Vite HMR dev server (Port 3000), Express API server (Port 5000) with custom API route proxy.
+### Frontend
+
+https://studio-graphene-task-manager.vercel.app
+
+### Backend API
+
+https://studio-graphene-task-manager.onrender.com/api/tasks
+
+### GitHub Repository
+
+https://github.com/Ankit1903-eng/studio-graphene-task-manager
 
 ---
 
-## 🛠️ Folder Structure
+# ✨ Features
 
-```
-studio-graphene-task-manager/
-├── backend/
-│   ├── node_modules/
-│   ├── server.js            # Express API server & seeder logic
-│   ├── tasks.json           # JSON Database file
+## 📋 Task Management (CRUD)
+
+* Create new tasks
+* Edit existing tasks
+* Delete tasks with confirmation modal
+* Mark tasks as completed
+* Store task title, description, priority, and due date
+* Persistent data storage using JSON database
+
+---
+
+## 📊 Dashboard Analytics
+
+### KPI Cards
+
+* Total Tasks
+* Active Tasks
+* Completed Tasks
+* Overdue Tasks
+
+### Productivity Insights
+
+* Completion percentage tracking
+* Productivity score calculation
+* Top performer ranking
+* Progress tracking bar
+
+### Deadline Monitoring
+
+* Upcoming deadline alerts
+* Overdue task warnings
+* Due-today indicators
+
+---
+
+## 🏆 Achievement System
+
+Unlock achievements based on productivity:
+
+* First Milestone
+* Productivity Pro
+* Streak Master
+* Deadline Slayer
+
+---
+
+## 🔥 Productivity Tracking
+
+* Daily productivity monitoring
+* Completion streak system
+* Activity feed tracking
+* Performance analytics
+
+---
+
+## 🎨 Modern SaaS UI
+
+Inspired by modern products like:
+
+* Linear
+* Notion
+* Asana
+* ClickUp
+
+Features include:
+
+* Responsive Design
+* Glassmorphism-inspired cards
+* Smooth animations
+* Interactive statistics
+* Clean typography
+* Mobile-friendly layout
+---
+
+# 🛠️ Tech Stack
+
+backend/
+│   ├── server.js
+│   ├── tasks.json
 │   └── package.json
-├── frontend/
-│   ├── dist/                # Production distribution files
-│   ├── node_modules/
+
+frontend/
 │   ├── src/
-│   │   ├── components/      # Modular React Components
-│   │   │   ├── Achievements.jsx
-│   │   │   ├── ActivityFeed.jsx
-│   │   │   ├── AnimatedNumber.jsx
-│   │   │   ├── ConfirmModal.jsx
-│   │   │   ├── DoughnutChart.jsx
-│   │   │   ├── EmptyState.jsx
-│   │   │   ├── Footer.jsx
-│   │   │   ├── Header.jsx
-│   │   │   ├── OverdueBanner.jsx
-│   │   │   ├── ProductivityScore.jsx
-│   │   │   ├── ProductivityStreak.jsx
-│   │   │   ├── ProgressTracker.jsx
-│   │   │   ├── QuickActions.jsx
-│   │   │   ├── SearchBar.jsx
-│   │   │   ├── Stats.jsx
-│   │   │   ├── TaskForm.jsx
-│   │   │   ├── TaskItem.jsx
-│   │   │   ├── TaskList.jsx
-│   │   │   └── Toast.jsx
-│   │   ├── App.jsx          # Main application coordinator
-│   │   ├── index.css        # Premium SaaS Design System styles
-│   │   └── main.jsx
 │   ├── index.html
-│   ├── vite.config.js       # Vite build & proxy routes setup
+│   ├── vite.config.js
 │   └── package.json
+
+## Data Storage
+
+* JSON File Database (`tasks.json`)
+
+* # 🏗️ Architecture
+
+Frontend (React + Vite)
+        │
+        ▼
+ REST API Calls
+        │
+        ▼
+Backend (Node.js + Express)
+        │
+        ▼
+JSON Storage (tasks.json)
+
+Frontend hosted on Vercel.
+Backend hosted on Render.
+
+## Deployment
+
+* Frontend: Vercel
+* Backend: Render
+
+---
+
+# 📁 Project Structure
+
+```text
+studio-graphene-task-manager/
+│
+├── backend/
+│   ├── server.js
+│   ├── tasks.json
+│   ├── package.json
+│   └── node_modules/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── package.json
+│   └── dist/
+│
+├── README.md
 ├── package.json
-└── README.md
+└── .gitignore
 ```
 
 ---
 
-## 📥 Installation & Setup
+# ⚙️ Installation & Setup
 
-Ensure you have **Node.js** (v16+) and **npm** installed on your system.
+## 1. Clone Repository
 
-### 1. Install Backend Dependencies
+```bash
+git clone https://github.com/Ankit1903-eng/studio-graphene-task-manager.git
+```
+
+```bash
+cd studio-graphene-task-manager
+```
+
+---
+
+## 2. Install Backend Dependencies
+
 ```bash
 cd backend
 npm install
 ```
 
-### 2. Install Frontend Dependencies
-```bash
-cd ../frontend
-npm install
-```
+---
 
-### 3. Running the Application locally
-You can start both backend and frontend servers using the main npm dev scripts:
+## 3. Start Backend Server
 
-To start the backend server (starts on `http://localhost:5000`):
 ```bash
-cd backend
 npm start
 ```
 
-To start the frontend developer server (starts on `http://localhost:3000`):
+Backend runs on:
+
+```text
+http://localhost:5000
+```
+
+---
+
+## 4. Install Frontend Dependencies
+
 ```bash
 cd ../frontend
+npm install
+```
+
+---
+
+## 5. Start Frontend
+
+```bash
 npm run dev
 ```
 
-Open `http://localhost:3000` in your web browser.
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-## 🔌 API Endpoints
+# 🔌 API Endpoints
 
-The Express server exposes the following RESTful endpoints for tasks CRUD operations:
+## Get All Tasks
 
-| Method | Endpoint | Description |
-|---|---|---|
-| **GET** | `/api/tasks` | Retrieves all tasks sorted by newest creation date first. Includes auto-seeding if total count < 10. |
-| **POST** | `/api/tasks` | Creates a new task. Requires `title` payload. |
-| **PUT** | `/api/tasks/:id` | Modifies title, description, priority, or due date of an existing task. |
-| **PATCH** | `/api/tasks/:id/toggle` | Toggles the completion status of a task and updates timestamps. |
-| **DELETE** | `/api/tasks/:id` | Deletes a task from database records. |
+```http
+GET /api/tasks
+```
+
+Returns all tasks.
 
 ---
 
-## 🔮 Future Improvements
+## Create Task
 
-1. **User Authentication:** Integrate token-based JWT credentials login, logout, and access permissions.
-2. **Persistent Database:** Migrate database layer from `tasks.json` records to a SQL relational DB like SQLite or Postgres.
-3. **Collaboration Features:** Real-time web sockets updates to allow team task assignments and notifications.
+```http
+POST /api/tasks
+```
+
+Creates a new task.
+
+---
+
+## Update Task
+
+```http
+PUT /api/tasks/:id
+```
+
+Updates an existing task.
+
+---
+
+## Toggle Completion
+
+```http
+PATCH /api/tasks/:id/toggle
+```
+
+Changes completion status.
+
+---
+
+## Delete Task
+
+```http
+DELETE /api/tasks/:id
+```
+
+Deletes a task.
+
+---
+
+# 🚀 Deployment
+
+## Frontend (Vercel)
+
+https://studio-graphene-task-manager.vercel.app
+
+## Backend (Render)
+
+https://studio-graphene-task-manager.onrender.com
+
+---
+
+# 📈 Future Improvements
+
+* JWT Authentication
+* User Accounts
+* SQLite/PostgreSQL Integration
+* Team Collaboration
+* Real-time Notifications
+* Dark Mode
+* Drag & Drop Task Management
+* Role-Based Access Control
+
+---
+
+# 👨‍💻 Author
+
+**Ankit Rawat**
+
+GitHub:
+https://github.com/Ankit1903-eng
+
+Project:
+https://github.com/Ankit1903-eng/studio-graphene-task-manager
+
+---
+
+# ⭐ Project Highlights
+
+✅ Full Stack Application
+✅ Production Deployment
+✅ Responsive UI
+✅ CRUD Functionality
+✅ REST API Integration
+✅ Analytics Dashboard
+✅ Achievement System
+✅ Recruiter-Friendly Architecture
+
+---
+
+Built with ❤️ using React, Node.js, Express, Vite, Vercel, and Render.
